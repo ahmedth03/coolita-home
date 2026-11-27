@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>الإخوة عبد الوهاب — TV</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #000;
+      color: #fff;
+      font-family: Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      box-sizing: border-box;
+      padding: 36px 48px 40px;
+      min-height: 100%;
+    }
+    .top {
+      overflow: hidden;
+      margin: 0 0 28px;
+    }
+    .brand {
+      float: right;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 42px;
+      font-weight: 700;
+      color: #ffd400;
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 6px 0 0;
+      font-size: 22px;
+      color: #c8c8c8;
+    }
+    .clock {
+      float: left;
+      text-align: left;
+      direction: ltr;
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      padding-top: 6px;
+    }
+    .clock small {
+      display: block;
+      font-size: 18px;
+      font-weight: 400;
+      color: #b0b0b0;
+      margin-top: 4px;
+    }
+    .tiles {
+      margin: 0 -12px;
+      overflow: hidden;
+    }
+    .tile {
+      display: inline-block;
+      vertical-align: top;
+      width: 260px;
+      height: 170px;
+      margin: 12px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #fff;
+      text-align: center;
+      position: relative;
+      outline: none;
+      border: 4px solid transparent;
+      box-sizing: border-box;
+      -webkit-box-sizing: border-box;
+    }
+    .tile:focus,
+    .tile:hover,
+    button:focus,
+    input:focus {
+      border-color: #ffd400;
+      -webkit-box-shadow: 0 0 0 4px #000, 0 0 0 8px #ffd400;
+      box-shadow: 0 0 0 4px #000, 0 0 0 8px #ffd400;
+      -webkit-transform: scale(1.04);
+      transform: scale(1.04);
+      z-index: 2;
+    }
+    .tile .icon {
+      display: block;
+      font-size: 42px;
+      font-weight: 700;
+      margin-top: 36px;
+      line-height: 1;
+      letter-spacing: 0.5px;
+    }
+    .tile .label {
+      display: block;
+      margin-top: 18px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .yt { background: #cc0000; }
+    .prime { background: #0b1f33; }
+    .prime .icon { color: #00a8e1; }
+    .mbc { background: #7a1f2b; }
+    .coolita { background: #12353d; }
+    .coolita .icon { color: #3ec6c9; }
+    .search-box {
+      clear: both;
+      margin-top: 28px;
+      background: #161616;
+      border-radius: 18px;
+      padding: 22px 24px;
+      border: 4px solid transparent;
+      box-sizing: border-box;
+    }
+    .search-box h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      color: #ffd400;
+      font-weight: 700;
+    }
+    .search-row {
+      overflow: hidden;
+    }
+    .search-row input {
+      float: right;
+      width: 72%;
+      height: 70px;
+      border: 4px solid #333;
+      border-radius: 12px;
+      background: #000;
+      color: #fff;
+      font-size: 28px;
+      font-family: inherit;
+      padding: 0 20px;
+      box-sizing: border-box;
+      outline: none;
+    }
+    .search-row button {
+      float: left;
+      width: 24%;
+      height: 70px;
+      border: 4px solid transparent;
+      border-radius: 12px;
+      background: #ffd400;
+      color: #111;
+      font-size: 30px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+    .note {
+      display: none;
+      margin-top: 18px;
+      background: #1a1a1a;
+      border: 2px solid #ffd400;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 24px;
+      line-height: 1.6;
+      color: #fff;
+    }
+    .note.show { display: block; }
+    .hint {
+      margin-top: 22px;
+      font-size: 20px;
+      color: #9a9a9a;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <h1>الإخوة عبد الوهاب — TV</h1>
+      <p>صفحة البداية بدون إعلانات</p>
+    </div>
+    <div class="clock" id="clock" dir="ltr"></div>
+  </div>
+
+  <div class="tiles" id="tiles">
+    <a class="tile yt" id="t1" href="https://www.youtube.com/tv" tabindex="1">
+      <span class="icon">▶</span>
+      <span class="label">يوتيوب</span>
+    </a>
+    <a class="tile prime" id="t2" href="https://www.primevideo.com" tabindex="2">
+      <span class="icon">prime</span>
+      <span class="label">برايم فيديو</span>
+    </a>
+    <a class="tile mbc" id="t3" href="https://www.mbc.net" tabindex="3">
+      <span class="icon">MBC</span>
+      <span class="label">إم بي سي</span>
+    </a>
+    <a class="tile coolita" id="t4" href="#coolita" tabindex="4">
+      <span class="icon">CH</span>
+      <span class="label">قناة Coolita</span>
+    </a>
+  </div>
+
+  <form class="search-box" action="https://www.google.com/search" method="get" accept-charset="utf-8">
+    <h2>البحث (Coobrowser)</h2>
+    <div class="search-row">
+      <input type="text" name="q" id="q" placeholder="اكتب كلمة البحث ثم اضغط بحث" tabindex="5" autocomplete="off">
+      <button type="submit" tabindex="6">بحث</button>
+    </div>
+  </form>
+
+  <div class="note" id="note">قناة Coolita تطبيق داخل التلفاز، وليست موقعاً على الإنترنت. ارجع لقائمة التطبيقات وافتح Coolita Channel من هناك.</div>
+
+  <p class="hint">احفظ هذه الصفحة في المفضلة داخل Coobrowser حتى تفتحها بسرعة. يمكن إضافة اختصارات لاحقاً.</p>
+
+  <script>
+    (function () {
+      function pad(n) { return n < 10 ? "0" + n : String(n); }
+      function tick() {
+        var el = document.getElementById("clock");
+        if (!el) return;
+        var d = new Date();
+        var days = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+        el.innerHTML = pad(d.getHours()) + ":" + pad(d.getMinutes()) +
+          "<small>" + days[d.getDay()] + " " + pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "</small>";
+      }
+      tick();
+      setInterval(tick, 15000);
+
+      var items = [];
+      var tiles = document.getElementById("tiles").getElementsByTagName("a");
+      var i;
+      for (i = 0; i < tiles.length; i++) items.push(tiles[i]);
+      items.push(document.getElementById("q"));
+      items.push(document.querySelector("button[type=submit]"));
+
+      function indexOf(el) {
+        for (var j = 0; j < items.length; j++) {
+          if (items[j] === el) return j;
+        }
+        return 0;
+      }
+
+      document.addEventListener("keydown", function (e) {
+        var key = e.key || e.keyCode;
+        var cur = document.activeElement;
+        var idx = indexOf(cur);
+        var next = idx;
+        var cols = 4;
+        if (key === "ArrowLeft" || key === 37) next = idx + 1;
+        else if (key === "ArrowRight" || key === 39) next = idx - 1;
+        else if (key === "ArrowDown" || key === 40) next = idx < 4 ? Math.min(items.length - 2, idx + cols) : items.length - 1;
+        else if (key === "ArrowUp" || key === 38) next = idx >= 4 ? Math.min(idx - cols, 3) : idx;
+        else return;
+        if (next < 0) next = 0;
+        if (next >= items.length) next = items.length - 1;
+        if (items[next]) {
+          items[next].focus();
+          if (e.preventDefault) e.preventDefault();
+        }
+      }, false);
+
+      var note = document.getElementById("note");
+      document.getElementById("t4").onclick = function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        note.className = "note show";
+        return false;
+      };
+
+      if (items[0]) items[0].focus();
+    })();
+  </script>
+</body>
+</html>
