@@ -77,6 +77,9 @@
       box-sizing: border-box;
       -webkit-box-sizing: border-box;
     }
+    .tile.film {
+      height: 210px;
+    }
     .tile:focus,
     .tile:hover,
     button:focus,
@@ -96,11 +99,28 @@
       line-height: 1;
       letter-spacing: 0.5px;
     }
+    .tile.film .icon {
+      margin-top: 22px;
+      font-size: 34px;
+    }
     .tile .label {
       display: block;
       margin-top: 18px;
       font-size: 28px;
       font-weight: 700;
+    }
+    .tile.film .label {
+      margin-top: 12px;
+      font-size: 24px;
+    }
+    .tile .meta {
+      display: block;
+      margin-top: 8px;
+      padding: 0 12px;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #f0f0f0;
     }
     .yt { background: #cc0000; }
     .prime { background: #0b1f33; }
@@ -108,6 +128,28 @@
     .mbc { background: #7a1f2b; }
     .coolita { background: #12353d; }
     .coolita .icon { color: #3ec6c9; }
+    .wedo { background: #0d3b4c; }
+    .shahid { background: #5a1520; }
+    .plex { background: #1a1408; }
+    .plex .icon { color: #e5a00d; }
+    .ytm { background: #8a1010; }
+    .archive { background: #1c2e22; }
+    .jazeera { background: #3a2a0a; }
+    .jazeera .icon { color: #f5c518; }
+    .arte { background: #4a1a14; }
+    .section-title {
+      clear: both;
+      margin: 22px 12px 0;
+      font-size: 32px;
+      color: #ffd400;
+      font-weight: 700;
+    }
+    .section-lead {
+      margin: 8px 12px 4px;
+      font-size: 20px;
+      color: #b0b0b0;
+      line-height: 1.5;
+    }
     .search-box {
       clear: both;
       margin-top: 28px;
@@ -184,15 +226,15 @@
   </div>
 
   <div class="tiles" id="tiles">
-    <a class="tile yt" id="t1" href="https://www.youtube.com/tv" tabindex="1">
+    <a class="tile yt" href="https://www.youtube.com/tv" tabindex="1">
       <span class="icon">▶</span>
       <span class="label">يوتيوب</span>
     </a>
-    <a class="tile prime" id="t2" href="https://www.primevideo.com" tabindex="2">
+    <a class="tile prime" href="https://www.primevideo.com" tabindex="2">
       <span class="icon">prime</span>
       <span class="label">برايم فيديو</span>
     </a>
-    <a class="tile mbc" id="t3" href="https://www.mbc.net" tabindex="3">
+    <a class="tile mbc" href="https://www.mbc.net" tabindex="3">
       <span class="icon">MBC</span>
       <span class="label">إم بي سي</span>
     </a>
@@ -202,11 +244,52 @@
     </a>
   </div>
 
+  <h2 class="section-title">أفلام مجانية مترجمة</h2>
+  <p class="section-lead">مواقع رسمية مجانية فقط. المحتوى يختلف حسب البلد. إذا موقع ما فتحش جيداً على التلفاز، جرّب يوتيوب أو أرشيف الإنترنت.</p>
+
+  <div class="tiles" id="films">
+    <a class="tile film wedo" href="https://www.wedotv.com/ar-dz/" tabindex="5">
+      <span class="icon">we</span>
+      <span class="label">WeDoTV</span>
+      <span class="meta">إعلانات قليلة — ترجمة عربية</span>
+    </a>
+    <a class="tile film shahid" href="https://shahid.mbc.net/ar" tabindex="6">
+      <span class="icon">SH</span>
+      <span class="label">شاهد المجاني</span>
+      <span class="meta">مع إعلانات — ترجمة أو دبلجة عربية</span>
+    </a>
+    <a class="tile film plex" href="https://watch.plex.tv/" tabindex="7">
+      <span class="icon">plex</span>
+      <span class="label">بلكس مجاني</span>
+      <span class="meta">إعلانات قليلة — الترجمة العربية غير مضمونة</span>
+    </a>
+    <a class="tile film ytm" href="https://www.youtube.com/movies?hl=ar" tabindex="8">
+      <span class="icon">▶</span>
+      <span class="label">يوتيوب أفلام</span>
+      <span class="meta">إعلانات قليلة — فعّل الترجمة العربية</span>
+    </a>
+    <a class="tile film archive" href="https://archive.org/details/feature_films" tabindex="9">
+      <span class="icon">IA</span>
+      <span class="label">أرشيف الإنترنت</span>
+      <span class="meta">بلا إعلانات — أفلام كلاسيكية، الترجمة العربية غير مضمونة</span>
+    </a>
+    <a class="tile film jazeera" href="https://doc.aljazeera.net" tabindex="10">
+      <span class="icon">AJ</span>
+      <span class="label">الجزيرة الوثائقية</span>
+      <span class="meta">بلا اشتراك — وثائقيات بالعربية</span>
+    </a>
+    <a class="tile film arte" href="https://www.arte.tv/fr/" tabindex="11">
+      <span class="icon">ARTE</span>
+      <span class="label">آرتي</span>
+      <span class="meta">بلا إعلانات — ترجمة فرنسية وإنجليزية، جزء متاح من الجزائر</span>
+    </a>
+  </div>
+
   <form class="search-box" action="https://www.google.com/search" method="get" accept-charset="utf-8">
     <h2>البحث (Coobrowser)</h2>
     <div class="search-row">
-      <input type="text" name="q" id="q" placeholder="اكتب كلمة البحث ثم اضغط بحث" tabindex="5" autocomplete="off">
-      <button type="submit" tabindex="6">بحث</button>
+      <input type="text" name="q" id="q" placeholder="اكتب كلمة البحث ثم اضغط بحث" tabindex="12" autocomplete="off">
+      <button type="submit" tabindex="13">بحث</button>
     </div>
   </form>
 
@@ -229,11 +312,13 @@
       setInterval(tick, 15000);
 
       var items = [];
-      var tiles = document.getElementById("tiles").getElementsByTagName("a");
+      var tiles = document.getElementsByClassName("tile");
       var i;
       for (i = 0; i < tiles.length; i++) items.push(tiles[i]);
       items.push(document.getElementById("q"));
       items.push(document.querySelector("button[type=submit]"));
+      var tileCount = tiles.length;
+      var cols = 4;
 
       function indexOf(el) {
         for (var j = 0; j < items.length; j++) {
@@ -247,12 +332,15 @@
         var cur = document.activeElement;
         var idx = indexOf(cur);
         var next = idx;
-        var cols = 4;
         if (key === "ArrowLeft" || key === 37) next = idx + 1;
         else if (key === "ArrowRight" || key === 39) next = idx - 1;
-        else if (key === "ArrowDown" || key === 40) next = idx < 4 ? Math.min(items.length - 2, idx + cols) : items.length - 1;
-        else if (key === "ArrowUp" || key === 38) next = idx >= 4 ? Math.min(idx - cols, 3) : idx;
-        else return;
+        else if (key === "ArrowDown" || key === 40) {
+          if (idx < tileCount) next = Math.min(idx + cols, items.length - 1);
+          else next = items.length - 1;
+        } else if (key === "ArrowUp" || key === 38) {
+          if (idx >= tileCount) next = tileCount - 1;
+          else next = Math.max(idx - cols, 0);
+        } else return;
         if (next < 0) next = 0;
         if (next >= items.length) next = items.length - 1;
         if (items[next]) {
